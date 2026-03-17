@@ -77,42 +77,80 @@ let isTyping = true;
 // Get the element to type into
 const typedText = document.querySelector('.js-typed-text');
 
-function type() {
-    let currentSentence = sentences[sentenceIndex];
+if (typedText) {
+    function type() {
+        let currentSentence = sentences[sentenceIndex];
 
-    // Typing here
-    if (isTyping) {
-        letterIndex++;
-        typedText.textContent = currentSentence.slice(0, letterIndex);
+        // Typing here
+        if (isTyping) {
+            letterIndex++;
+            typedText.textContent = currentSentence.slice(0, letterIndex);
 
 
-        // If finished with the first word
-        if (letterIndex === currentSentence.length) {
-            isTyping = false;
-            setTimeout(type, 1000); //Pause before deleting
-            return;
-        }
-    } else {
-        // delete the first sentence letter by letter
-        typedText.textContent = currentSentence.slice(0, letterIndex);
-        letterIndex--;
+            // If finished with the first word
+            if (letterIndex === currentSentence.length) {
+                isTyping = false;
+                setTimeout(type, 1000); //Pause before deleting
+                return;
+            }
+        } else {
+            // delete the first sentence letter by letter
+            typedText.textContent = currentSentence.slice(0, letterIndex);
+            letterIndex--;
 
-        // After finish dleting the first sentence
-        if (letterIndex === 0) {
-            isTyping = true;
-            sentenceIndex++; //Move to the next phrase
+            // After finish dleting the first sentence
+            if (letterIndex === 0) {
+                isTyping = true;
+                sentenceIndex++; //Move to the next phrase
 
-            // After finish all sentences
-            if (sentenceIndex === sentences.length) {
-                sentenceIndex = 0;
-                // currentSentence = sentences[sentenceIndex];
+                // After finish all sentences
+                if (sentenceIndex === sentences.length) {
+                    sentenceIndex = 0;
+                    // currentSentence = sentences[sentenceIndex];
+                }
             }
         }
+
+        // Run this function again after a short delay
+        const speed = isTyping ? 100 : 50; // delete faster than typing
+        setTimeout(type, speed);
     }
 
-    // Run this function again after a short delay
-    const speed = isTyping ? 100 : 50; // delete faster than typing
-    setTimeout(type, speed);
+    type(); // call the function:Simply run the animation
 }
 
-type(); // call the function:Simply run the animation
+
+
+//--------
+// ABOUT
+//---------
+// 1. Select all skill bars
+const skillBars = document.querySelectorAll('.js-skill-fill');
+
+if (skillBars.length > 0) {
+    // 2. Create the observer
+    const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+
+            // 3. When a bar scrolls into view
+            if (entry.isIntersecting) {
+                const bar = entry.target; // the specific bar that appeared
+
+                // 4. Read its data-level and set the width
+                const level = bar.dataset.level;
+                bar.style.width = level + '%'; // hint: level + '%'
+
+                // 5. Stop watching it — animation should only happen once
+                observer.unobserve(bar);
+            }
+        });
+    });
+
+    // 6. Tell the observer to watch each bar
+    skillBars.forEach(function (bar) {
+        observer.observe(bar); // hint: what are we watching?
+    });
+}
+
+
+//MY PROJECTS
