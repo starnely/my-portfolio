@@ -154,3 +154,34 @@ if (skillBars.length > 0) {
 
 
 //MY PROJECTS
+const filterButtons = document.querySelectorAll('.js-filter-btn');
+const projectCards = document.querySelectorAll('.js-project-card');
+
+if (filterButtons.length > 0) {
+    filterButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+            // Get filter value from the clicked button
+            const filter = button.dataset.filter;
+
+            //Remove 'active' from all-button first
+            filterButtons.forEach((button) => {
+                button.classList.remove('active');
+            });
+
+            //Add  'active' to the clicked button only
+            button.classList.add('active');
+
+            // Loop through every card
+            projectCards.forEach((card) => {
+                const category = card.dataset.category;
+
+                // Decide to show or hide based on filter
+                if (filter === 'all' || category === filter) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        });
+    });
+}
