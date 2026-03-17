@@ -185,3 +185,86 @@ if (filterButtons.length > 0) {
         });
     });
 }
+
+
+
+// --CONTACT--//
+const contactForm = document.querySelector('.js-contact-form');
+
+if (contactForm) {
+
+    // Validate name
+    function validateName() {
+        // Get values
+        const name = document.querySelector('.js-name-input').value.trim();
+
+        //Get error elements
+        const nameError = document.querySelector('#nameError');
+        nameError.textContent = '';
+
+        if (name === '') {
+            nameError.textContent = 'Enter your Full names';
+            return false;
+        }
+        return true;
+    }
+
+
+    // Validate Email
+    function validateEmail() {
+        //Get values
+        const email = document.querySelector('.js-email-input').value.trim();
+
+        //Get error elements
+        const emailError = document.querySelector('#emailError');
+        emailError.textContent = '';
+
+        if (email === '') {
+            emailError.textContent = 'Enter your Email address';
+            return false;
+        } else if (!email.includes('@') || !email.includes('.')) {
+            emailError.textContent = 'Use the correct email format';
+            return false;
+        }
+        return true;
+    }
+
+
+    // Validate message
+    function validateMessage() {
+        // Get values
+        const message = document.querySelector('.js-text-area').value.trim();
+
+        //Get error elements
+        const messageError = document.querySelector('#messageError');
+        messageError.textContent = '';
+
+        if (message === '') {
+            messageError.textContent = 'Type the correct message';
+            return false;
+        }
+        return true;
+    }
+
+    // ---- Real-time Validation (blur) ----
+    document.querySelector('.js-name-input').addEventListener('blur', validateName);
+    document.querySelector('.js-email-input').addEventListener('blur', validateEmail);
+    document.querySelector('.js-text-area').addEventListener('blur', validateMessage);
+
+    //--SUBMIT--//
+    contactForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+
+        // Run all validations — if ALL return true, form is valid
+        const isValid = validateName() & validateEmail() & validateMessage();
+
+        if (isValid) {
+            const successMessage = document.querySelector('#successMsg'); successMessage.textContent = 'Message sent successfully';
+            contactForm.reset();
+
+            setTimeout(() => {
+                successMessage.textContent = '';
+            }, 2000);
+        }
+    });
+}
